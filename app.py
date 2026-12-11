@@ -1,4 +1,6 @@
 
+from flask import send_from_directory
+
 from flask import Flask, render_template, request, jsonify
 import sqlite3
 from datetime import datetime
@@ -201,6 +203,17 @@ def get_recommendations():
     return jsonify(recommendations)
 # Initialize database when the application starts
 init_db()
+
+@app.route("/service-worker.js")
+def service_worker():
+    response = send_from_directory(
+        "static",
+        "service-worker.js",
+        mimetype="application/javascript"
+    )
+    response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Cache-Control"] = "no-cache"
+    return response
 
 if __name__ == "__main__":
     app.run(debug=True)

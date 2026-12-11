@@ -163,3 +163,28 @@ async function updateRecommendations() {
 
 updateRecommendations();
 setInterval(updateRecommendations, 10000);
+
+
+
+// Register NEXUS-TWIN service worker
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+        try {
+            const registration =
+                await navigator.serviceWorker.register(
+                    "/service-worker.js"
+                );
+
+            console.log(
+                "NEXUS-TWIN Service Worker registered:",
+                registration.scope
+            );
+
+        } catch (error) {
+            console.error(
+                "Service Worker registration failed:",
+                error
+            );
+        }
+    });
+}
