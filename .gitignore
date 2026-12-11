@@ -1,0 +1,7 @@
+
+venv/
+__pycache__/
+*.pyc
+nexus_twin.db
+.env
+.DS_Store

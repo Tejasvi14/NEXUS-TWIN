@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS-TWIN Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>NEXUS-TWIN</h1>
+        <p>Agentic Digital Twin for Intelligent Campus Sustainability</p>
+    </header>
+
+    <main>
+        <h2>Campus Sustainability Dashboard</h2>
+        <p>Welcome! Your smart campus monitoring system is ready.</p>
+
+        
+    <section class="cards">
+    <div class="card">
+        <h3>Energy</h3>
+        <p id="energy">-- kWh</p>
+    </div>
+
+    <div class="card">
+        <h3>Water</h3>
+        <p id="water">-- Litres</p>
+    </div>
+
+    <div class="card">
+        <h3>Occupancy</h3>
+        <p id="occupancy">-- People</p>
+    </div>
+
+    <div class="card">
+        <h3>Temperature</h3>
+        <p id="temperature">-- °C</p>
+    </div>
+    </section>
+
+
+<section class="charts">
+    <div class="chart-card">
+        <h3>Energy Consumption</h3>
+        <canvas id="energyChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Water Consumption</h3>
+        <canvas id="waterChart"></canvas>
+    </div>
+</section>
+
+
+<section class="alert-section">
+    <h2>AI Agent - Anomaly Detection</h2>
+
+    <div id="alerts">
+        <p>Checking campus readings...</p>
+    </div>
+</section>
+
+
+<section class="forecast-section">
+    <h2>AI Agent - Resource Forecasting</h2>
+
+    <div class="forecast-cards">
+
+        <div class="forecast-card">
+            <h3>Estimated Energy Usage</h3>
+            <p id="energyForecast">Loading...</p>
+        </div>
+
+        <div class="forecast-card">
+            <h3>Estimated Water Usage</h3>
+            <p id="waterForecast">Loading...</p>
+        </div>
+
+    </div>
+    <p class="forecast-note">
+        Estimates based on the average of the latest 10 stored readings.
+    </p>
+</section>
+
+
+<section class="recommendation-section">
+
+    <h2>AI Agent - Sustainability Recommendations</h2>
+
+    <div id="recommendations">
+        <p>Generating recommendations...</p>
+    </div>
+
+</section>
+
+    </main>
+
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+</body>
+</html>
