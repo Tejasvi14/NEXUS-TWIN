@@ -3,6 +3,79 @@ const labels = [];
 const energyData = [];
 const waterData = [];
 
+
+// NEXUS-TWIN notification management
+let previousAlertKeys = new Set();
+
+const notificationButton =
+    document.getElementById("enable-notifications");
+
+const notificationStatus =
+    document.getElementById("notification-status");
+
+// Ask permission only after the user clicks the button
+if (notificationButton) {
+    notificationButton.addEventListener("click", async () => {
+
+        if (!("Notification" in window)) {
+            notificationStatus.textContent =
+                "Notifications are not supported by this browser.";
+            return;
+        }
+
+        const permission = await Notification.requestPermission();
+
+        if (permission === "granted") {
+            notificationStatus.textContent =
+                "Notifications enabled successfully!";
+        } else {
+            notificationStatus.textContent =
+                "Notification permission was not granted.";
+        }
+    });
+}
+
+// Notify only when a new anomaly appears
+async function notifyNewAlerts(alerts) {
+
+    if (!("Notification" in window)) return;
+    if (Notification.permission !== "granted") return;
+
+    const currentAlertKeys = new Set();
+
+    for (const alert of alerts) {
+
+        const key = `${alert.type}-${alert.message}`;
+        currentAlertKeys.add(key);
+
+        if (!previousAlertKeys.has(key)) {
+
+            try {
+                const registration =
+                    await navigator.serviceWorker.ready;
+
+                await registration.showNotification(
+                    `NEXUS-TWIN: ${alert.type} Warning`,
+                    {
+                        body: alert.message,
+                        icon: "/static/icons/nexus-icon.svg",
+                        tag: `nexus-${alert.type}`
+                    }
+                );
+
+            } catch (error) {
+                console.error(
+                    "Notification error:",
+                    error
+                );
+            }
+        }
+    }
+
+    previousAlertKeys = currentAlertKeys;
+}
+
+
 const energyChart = new Chart(
     document.getElementById("energyChart"),
     {
@@ -78,6 +151,7 @@ async function updateDashboard() {
 
 const anomalyResponse = await fetch("/api/anomalies");
 const alerts = await anomalyResponse.json();
+await notifyNewAlerts(alerts);
 
 const alertBox = document.getElementById("alerts");
 
@@ -188,3 +262,26 @@ if ("serviceWorker" in navigator) {
         }
     });
 }
+
+// NEXUS-TWIN splash screen
+document.addEventListener("DOMContentLoaded", () => {
+
+    const splash = document.getElementById("app-splash");
+
+    if (!splash) return;
+
+    const isInstalledApp =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+    if (isInstalledApp) {
+        setTimeout(() => {
+            splash.classList.add("hide");
+
+            setTimeout(() => {
+                splash.remove();
+            }, 450);
+
+        }, 1500);
+    }
+});

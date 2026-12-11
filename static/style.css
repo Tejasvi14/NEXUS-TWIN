@@ -188,3 +188,206 @@ main h2 {
     border-radius: 7px;
     color: #166534;
 }
+
+
+/* NEXUS-TWIN Mobile Navigation */
+
+/* Hidden on desktop */
+.mobile-nav {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        padding-bottom: 85px;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 15px;
+    }
+
+    .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        justify-content: space-around;
+        align-items: center;
+        background: #12372a;
+        padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+        box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.15);
+        z-index: 1000;
+    }
+
+    .mobile-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+        flex: 1;
+        padding: 5px 0;
+    }
+
+    .mobile-nav a:active {
+        color: #8bd6a5;
+    }
+
+    .nav-icon {
+        font-size: 22px;
+        line-height: 1;
+    }
+
+    #home,
+    #analytics,
+    #alerts-section,
+    #recommendations-section {
+        scroll-margin-top: 15px;
+    }
+}
+
+/* Mobile layout overflow fix */
+@media (max-width: 700px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    main {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+    }
+
+    .charts,
+    .chart-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .chart-card {
+        overflow: hidden;
+    }
+
+    .chart-card canvas {
+        display: block;
+        max-width: 100% !important;
+    }
+
+    .cards,
+    .forecast-cards {
+        min-width: 0;
+    }
+}
+
+/* NEXUS-TWIN App Splash Screen */
+
+.app-splash {
+    display: none;
+}
+
+@media (display-mode: standalone) {
+
+    .app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #12372a;
+        color: white;
+        text-align: center;
+        padding: 25px;
+        opacity: 1;
+        transition: opacity 0.4s ease;
+    }
+
+    .app-splash.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .splash-content h1 {
+        font-size: 32px;
+        margin: 20px 0 10px;
+    }
+
+    .splash-content p {
+        max-width: 300px;
+        line-height: 1.5;
+    }
+
+    .splash-logo {
+        width: 85px;
+        height: 85px;
+        margin: auto;
+        border-radius: 22px;
+        background: #8bd6a5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 48px;
+    }
+
+    .splash-loading {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        margin: 30px 0 12px;
+    }
+
+    .splash-loading span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #8bd6a5;
+        animation: splashPulse 0.8s infinite alternate;
+    }
+
+    .splash-loading span:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .splash-loading span:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes splashPulse {
+        from { opacity: 0.3; }
+        to { opacity: 1; }
+    }
+}
+
+/* NEXUS-TWIN notification controls */
+
+#enable-notifications {
+    background: #12372a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+#enable-notifications:hover {
+    background: #1b5940;
+}
+
+#notification-status {
+    font-size: 13px;
+    color: #64748b;
+}

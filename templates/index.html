@@ -12,8 +12,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
+   <div id="app-splash" class="app-splash">
+    <div class="splash-content">
+        <div class="splash-logo">
+            <span>🌿</span>
+        </div>
 
-    <header>
+        <h1>NEXUS-TWIN</h1>
+
+        <p>Agentic Digital Twin for Intelligent Campus Sustainability</p>
+
+        <div class="splash-loading">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <small>Loading dashboard...</small>
+    </div>
+</div>
+    <header id="home">
         <h1>NEXUS-TWIN</h1>
         <p>Agentic Digital Twin for Intelligent Campus Sustainability</p>
     </header>
@@ -23,7 +41,7 @@
         <p>Welcome! Your smart campus monitoring system is ready.</p>
 
         
-    <section class="cards">
+    <section class="cards" >
     <div class="card">
         <h3>Energy</h3>
         <p id="energy">-- kWh</p>
@@ -46,7 +64,7 @@
     </section>
 
 
-<section class="charts">
+<section class="charts" id="analytics">
     <div class="chart-card">
         <h3>Energy Consumption</h3>
         <canvas id="energyChart"></canvas>
@@ -59,9 +77,15 @@
 </section>
 
 
-<section class="alert-section">
+<section class="alert-section" id="alerts-section">
     <h2>AI Agent - Anomaly Detection</h2>
+     <button id="enable-notifications" type="button">
+    Enable Notifications
+</button>
 
+<p id="notification-status">
+    Notifications are currently disabled.
+</p>
     <div id="alerts">
         <p>Checking campus readings...</p>
     </div>
@@ -90,7 +114,7 @@
 </section>
 
 
-<section class="recommendation-section">
+<section class="recommendation-section" id="recommendations-section">
 
     <h2>AI Agent - Sustainability Recommendations</h2>
 
@@ -101,6 +125,31 @@
 </section>
 
     </main>
+ 
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+
+    <a href="#home">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+    </a>
+
+    <a href="#analytics">
+        <span class="nav-icon">▥</span>
+        <span>Analytics</span>
+    </a>
+
+    <a href="#alerts-section">
+        <span class="nav-icon">♧</span>
+        <span>Alerts</span>
+    </a>
+
+    <a href="#recommendations-section">
+        <span class="nav-icon">✦</span>
+        <span>Tips</span>
+    </a>
+
+</nav>
 
  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
  <script src="{{ url_for('static', filename='script.js') }}"></script>
