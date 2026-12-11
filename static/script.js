@@ -4,16 +4,32 @@ const energyData = [];
 const waterData = [];
 
 
+
 // NEXUS-TWIN notification management
+
 let previousAlertKeys = new Set();
+
+let notificationsEnabled =
+    localStorage.getItem("nexusNotificationsEnabled") === "true";
 
 const notificationButton =
     document.getElementById("enable-notifications");
 
+const disableButton =
+    document.getElementById("disable-notifications");
+
 const notificationStatus =
     document.getElementById("notification-status");
 
-// Ask permission only after the user clicks the button
+function updateNotificationStatus() {
+    if (!notificationStatus) return;
+
+    notificationStatus.textContent = notificationsEnabled
+        ? "Notifications are enabled."
+        : "Notifications are disabled.";
+}
+
+// Enable notifications
 if (notificationButton) {
     notificationButton.addEventListener("click", async () => {
 
@@ -26,19 +42,52 @@ if (notificationButton) {
         const permission = await Notification.requestPermission();
 
         if (permission === "granted") {
-            notificationStatus.textContent =
-                "Notifications enabled successfully!";
+            notificationsEnabled = true;
+
+            localStorage.setItem(
+                "nexusNotificationsEnabled",
+                "true"
+            );
+
+            previousAlertKeys = new Set();
+
+            updateNotificationStatus();
+
         } else {
-            notificationStatus.textContent =
-                "Notification permission was not granted.";
+            notificationsEnabled = false;
+
+            localStorage.setItem(
+                "nexusNotificationsEnabled",
+                "false"
+            );
+
+            updateNotificationStatus();
         }
     });
 }
 
-// Notify only when a new anomaly appears
+// Disable notifications
+if (disableButton) {
+    disableButton.addEventListener("click", () => {
+
+        notificationsEnabled = false;
+
+        localStorage.setItem(
+            "nexusNotificationsEnabled",
+            "false"
+        );
+
+        updateNotificationStatus();
+    });
+}
+
+// Display notifications for new anomalies
 async function notifyNewAlerts(alerts) {
 
+    if (!notificationsEnabled) return;
+
     if (!("Notification" in window)) return;
+
     if (Notification.permission !== "granted") return;
 
     const currentAlertKeys = new Set();
@@ -46,6 +95,7 @@ async function notifyNewAlerts(alerts) {
     for (const alert of alerts) {
 
         const key = `${alert.type}-${alert.message}`;
+
         currentAlertKeys.add(key);
 
         if (!previousAlertKeys.has(key)) {
@@ -64,16 +114,16 @@ async function notifyNewAlerts(alerts) {
                 );
 
             } catch (error) {
-                console.error(
-                    "Notification error:",
-                    error
-                );
+                console.error("Notification error:", error);
             }
         }
     }
 
     previousAlertKeys = currentAlertKeys;
 }
+
+// Restore saved notification preference
+updateNotificationStatus();
 
 
 const energyChart = new Chart(
